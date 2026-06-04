@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>Terrains Live</title>
+<meta http-equiv="refresh" content="10800">
+<style>body{margin:0;font-family:Arial;background:#f4f6f9}header{background:#0a1931;color:#fff;padding:14px} .wrap{max-width:1150px;margin:auto;padding:18px} .card{background:#fff;padding:14px;border-radius:10px;margin-bottom:12px} input{padding:8px;margin-right:6px;border:1px solid #ccc;border-radius:6px} button{padding:8px 12px;background:#2563eb;color:#fff;border:0;border-radius:6px;cursor:pointer} table{width:100%;border-collapse:collapse;font-size:14px} th,td{padding:9px;border-bottom:1px solid #e5e7eb} th{background:#f1f5f9} .b{padding:5px 8px;margin:1px;border-radius:5px;color:#fff;font-size:12px;border:0;cursor:pointer} .b1{background:#2563eb}.b2{background:#16a34a}.b3{background:#7c3aed}</style>
+</head><body>
+<header><b>Terrains Live – mise à jour auto toutes les 3h</b> <span id="maj" style="float:right;opacity:.8"></span></header>
+<div class="wrap">
+<div class="card">
+ <input id="q" placeholder="Ville ou CP">
+ <input id="b" type="number" placeholder="Budget max" value="120000" style="width:110px">
+ <input id="s" type="number" placeholder="Surface min" value="500" style="width:110px">
+ <button onclick="filtrer()">Rechercher</button>
+</div>
+<div class="card"><table><thead><tr><th>#</th><th>Commune</th><th>Surface</th><th>Prix</th><th>€/m²</th><th>Zone</th><th>Actions</th></tr></thead><tbody id="tb"></tbody></table></div>
+</div>
+<script>
+let data=[];
+fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{data=d; document.getElementById('maj').textContent='MAJ: '+new Date(d.updated).toLocaleString('fr-FR'); filtrer();});
+function filtrer(){
+ const q=document.getElementById('q').value.toLowerCase();
+ const b=parseInt(document.getElementById('b').value)||999999;
+ const s=parseInt(document.getElementById('s').value)||0;
+ const list=data.terrains.filter(d=>d.p<=b && d.s>=s && (!q||d.c.toLowerCase().includes(q)||d.cp.includes(q)));
+ const tb=document.getElementById('tb'); tb.innerHTML='';
+ list.forEach(d=>{
+  tb.innerHTML += '<tr><td>'+d.id+'</td><td><b>'+d.c+'</b> '+d.cp+'</td><td>'+d.s+' m²</td><td>'+d.p.toLocaleString('fr-FR')+'€</td><td>'+d.pm+'€</td><td>'+d.parc+'</td><td>'+
+   '<button class="b b1" onclick="window.open(\''+d.url+'\')">Annonce</button>'+
+   '<button class="b b2" onclick="window.open(\'https://www.geoportail.gouv.fr/carte?c='+d.lon+','+d.lat+'&z=19\')">Parcelle</button>'+
+   '<button class="b b3" onclick="alert(\'Contact: '+(d.tel||'voir annonce')+'\')">Contact</button></td></tr>';
+ });
+}
+</script>
+</body></html>

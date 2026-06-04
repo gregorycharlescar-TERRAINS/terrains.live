@@ -1,0 +1,47 @@
+{
+  "updated": "2026-06-04T14:00:00",
+  "terrains": [
+    {
+      "id": 1,
+      "c": "Pajay",
+      "cp": "38260",
+      "s": 530,
+      "p": 42000,
+      "pm": 79,
+      "lat": 45.3647,
+      "lon": 5.14,
+      "parc": "PLUi-U",
+      "tel": "0476000000",
+      "url": "https://www.google.com/search?q=Pajay+38260+terrain",
+      "vs": -61
+    },
+    {
+      "id": 2,
+      "c": "Saint-André-le-Gaz",
+      "cp": "38490",
+      "s": 1205,
+      "p": 55000,
+      "pm": 46,
+      "lat": 45.5462,
+      "lon": 5.523,
+      "parc": "Lotissement",
+      "tel": "0474000000",
+      "url": "https://www.google.com/search?q=Saint-Andre-le-Gaz+terrain",
+      "vs": -68
+    },
+    {
+      "id": 3,
+      "c": "Charavines",
+      "cp": "38850",
+      "s": 800,
+      "p": 55000,
+      "pm": 69,
+      "lat": 45.434,
+      "lon": 5.5173,
+      "parc": "Centre",
+      "tel": "0476550000",
+      "url": "https://www.google.com/search?q=Charavines+terrain",
+      "vs": -65
+    }
+  ]
+}
